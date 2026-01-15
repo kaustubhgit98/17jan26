@@ -28,9 +28,9 @@ const eslintConfig = [
       'import/no-useless-path-segments': 'error',
     },
   },
-  {
-    ignores: ['src/visual-edits/**'],
-  },
+    {
+      ignores: ['.next/**', 'node_modules/**'],
+    },
 ]
  
 export default eslintConfig

@@ -1,5 +1,30 @@
 "use client";
 
-import ErrorReporter from "@/components/ErrorReporter";
+import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 
-export default ErrorReporter;
+export default function GlobalError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    console.error("Global error:", error);
+  }, [error]);
+
+  return (
+    <html>
+      <body className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center p-8">
+          <h2 className="text-2xl font-bold mb-4">Something went wrong</h2>
+          <p className="text-muted-foreground mb-6">
+            An unexpected error occurred. Please try again.
+          </p>
+          <Button onClick={() => reset()}>Try again</Button>
+        </div>
+      </body>
+    </html>
+  );
+}
