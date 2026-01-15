@@ -28,9 +28,6 @@ const eslintConfig = [
       'import/no-useless-path-segments': 'error',
     },
   },
-  {
-    ignores: ['src/visual-edits/**'],
-  },
 ]
  
 export default eslintConfig
