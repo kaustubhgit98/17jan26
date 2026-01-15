@@ -78,6 +78,62 @@ interface HistoryItem {
   tags?: string[];
 }
 
+function StarDustParticles() {
+  const [particles, setParticles] = useState<{ id: number; x: number; y: number; size: number; duration: number; delay: number }[]>([]);
+
+  useEffect(() => {
+    const p = Array.from({ length: 60 }).map((_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 4 + 2, // 2-6px
+      duration: Math.random() * 5 + 5,
+      delay: Math.random() * 10,
+    }));
+    setParticles(p);
+  }, []);
+
+  return (
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      {particles.map((p) => (
+        <motion.div
+          key={p.id}
+          className="absolute rounded-full"
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: p.size,
+            height: p.size,
+            background: 'var(--particle-bg)',
+            boxShadow: 'var(--particle-glow)',
+          }}
+          animate={{
+            y: [0, -25, 0],
+            opacity: [0.3, 0.9, 0.3],
+            scale: [0.8, 1.4, 0.8],
+          }}
+          transition={{
+            duration: p.duration,
+            repeat: Infinity,
+            delay: p.delay,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+      <style jsx global>{`
+        :root {
+          --particle-bg: linear-gradient(135deg, #6366f1, #a855f7);
+          --particle-glow: 0 0 10px rgba(168, 85, 247, 0.4);
+        }
+        .dark {
+          --particle-bg: #fff;
+          --particle-glow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+      `}</style>
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const { user, authReady } = useAuth();
   // Safe way to use the hook that might have SSR issues
@@ -404,7 +460,8 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-500 ${isPro ? 'bg-background' : 'bg-background/95'}`}>
+    <div className={`min-h-screen transition-colors duration-500 ${isPro ? 'bg-background' : 'bg-background/95'} relative`}>
+      <StarDustParticles />
       <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <div 
@@ -438,10 +495,10 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col items-center py-10 px-6">
+      <main className="flex-1 flex flex-col items-center pt-8 pb-10 px-6">
         <div className="w-full max-w-2xl">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold tracking-tight mb-2">Analyze & Enhance</h1>
+          <div className="text-center mb-6">
+            <h1 className="text-3xl font-bold tracking-tight mb-1">Analyze & Enhance</h1>
             <p className="text-sm text-muted-foreground">Professional prompt engineering workspace</p>
           </div>
 

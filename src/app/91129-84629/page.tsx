@@ -6,6 +6,7 @@ import { useAuth } from '@/components/auth-provider';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { motion } from 'framer-motion';
 
 interface User {
   id: string;
@@ -14,6 +15,62 @@ interface User {
     isPro?: boolean;
     usage?: { count: number };
   };
+}
+
+function StarDustParticles() {
+  const [particles, setParticles] = useState<{ id: number; x: number; y: number; size: number; duration: number; delay: number }[]>([]);
+
+  useEffect(() => {
+    const p = Array.from({ length: 60 }).map((_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 4 + 2, // 2-6px
+      duration: Math.random() * 5 + 5,
+      delay: Math.random() * 10,
+    }));
+    setParticles(p);
+  }, []);
+
+  return (
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      {particles.map((p) => (
+        <motion.div
+          key={p.id}
+          className="absolute rounded-full"
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: p.size,
+            height: p.size,
+            background: 'var(--particle-bg)',
+            boxShadow: 'var(--particle-glow)',
+          }}
+          animate={{
+            y: [0, -25, 0],
+            opacity: [0.3, 0.9, 0.3],
+            scale: [0.8, 1.4, 0.8],
+          }}
+          transition={{
+            duration: p.duration,
+            repeat: Infinity,
+            delay: p.delay,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+      <style jsx global>{`
+        :root {
+          --particle-bg: linear-gradient(135deg, #6366f1, #a855f7);
+          --particle-glow: 0 0 10px rgba(168, 85, 247, 0.4);
+        }
+        .dark {
+          --particle-bg: #fff;
+          --particle-glow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+      `}</style>
+    </div>
+  );
 }
 
 export default function AdminPanel() {
@@ -83,8 +140,9 @@ export default function AdminPanel() {
   if (error) return <div className="p-8 text-red-500">Error loading admin panel.</div>;
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between mb-8">
+    <div className="p-8 max-w-4xl mx-auto relative min-h-screen">
+      <StarDustParticles />
+      <div className="flex items-center justify-between mb-8 relative z-10">
         <h1 className="text-2xl font-bold">Admin Control Panel</h1>
         <div className="text-sm text-muted-foreground">Internal Access Only</div>
       </div>
